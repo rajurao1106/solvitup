@@ -33,13 +33,13 @@ export default function Responsive() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center p-4 py-10 overflow-hidden font-sans">
+    <div className="min-h-screen bg-gradient-to-br from-white via-[#f4f6ff] to-[#dfe6ff] flex flex-col items-center justify-center p-4 py-10 overflow-hidden font-sans">
       {/* Responsive Frame Container */}
-      <h1 className="text-5xl text-white max-w-3xl mb-8 font-bold text-center">Pixel-Perfect Precision Across Every Screen and Device</h1>
+      <h1 className="text-5xl text-slate-950 max-w-3xl mb-8 font-bold text-center">Pixel-Perfect Precision Across Every Screen and Device</h1>
       <div className="relative w-full flex-col flex justify-center items-center h-screen">
         <div
           ref={frameRef}
-          className="relative bg-white rounded-2xl overflow-hidden border-[6px] border-zinc-800"
+          className="relative bg-white rounded-2xl overflow-hidden border-[6px] border-slate-200 shadow-xl"
           style={{ width: "100%", height: "90vh" }}
         >
           {/* THE WEBSITE IFRAME */}

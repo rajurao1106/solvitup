@@ -11,7 +11,7 @@ import Home from "./home/Home";
 
 export default function Page() {
   return (
-    <main className=" scrollbar-hide bg-black ">
+    <main className="scrollbar-hide bg-white">
       <Navbar />
       <div className="hidden md:block">
         <Hero />

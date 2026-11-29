@@ -21,7 +21,7 @@ export default function Navbar() {
     <div className="fixed top-0 left-0 w-full z-50 pt-4">
       <div className="mx-auto max-w-7xl px-6">
         {/* Outer bar: transparent (original style) */}
-        <div className="flex items-center justify-between max-lg:py-4 max-lg:bg-white/10 max-lg:backdrop-blur-md max-lg:border max-lg:border-white/10 rounded-2xl px-6 text-white">
+        <div className="flex items-center justify-between max-lg:py-4 max-lg:bg-white/80 max-lg:backdrop-blur-md max-lg:border max-lg:border-slate-200 rounded-2xl px-6 text-slate-900">
 
           {/* Logo */}
           <Link href="/" aria-label="SolvItUp home" className="inline-flex items-center shrink-0">
@@ -60,7 +60,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="md:hidden p-2 text-slate-900"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >

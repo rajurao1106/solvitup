@@ -4,14 +4,14 @@ import Button1 from "@/components/ui/Button1";
 
 export default function AboutSection() {
   return (
-    <section className="bg-black text-white py-24 px-8 md:px-16 overflow-hidden">
+    <section className="bg-gradient-to-br from-white via-[#f4f6ff] to-[#dfe6ff] py-24 px-8 md:px-16 overflow-hidden text-slate-950">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         {/* Left Side: Image with Decorative Glow */}
         <div className="relative group">
           {/* Subtle Orange Glow behind image */}
           <div className="absolute -inset-4 bg-[#F15A29]/20 rounded-xl blur-3xl opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
 
-          <div className="relative aspect-[4/5] overflow-hidden border border-white/10 rounded-sm">
+          <div className="relative aspect-[4/5] overflow-hidden border border-slate-200 rounded-sm">
             <Image
               src="https://res.cloudinary.com/dnv5c78dl/image/upload/v1772470629/2151252532_fse7nj.jpg" // Replace with your image path
               alt="Web Development Process"
@@ -29,12 +29,12 @@ export default function AboutSection() {
           <div>
             <h2 className="text-5xl md:text-6xl font-medium tracking-tight mt-6 leading-tight">
               Crafting digital <br />
-              <span className="text-gray-500 italic">masterpieces</span> since
+              <span className="text-slate-500 italic">masterpieces</span> since
               2014.
             </h2>
           </div>
 
-          <p className="text-xl max-lg:text-base text-gray-300 leading-relaxed font-light">
+          <p className="text-xl max-lg:text-base text-slate-600 leading-relaxed font-light">
             I am results-driven Full Stack Developer building scalable,
             high-performance web applications. Skilled in React.js, Next.js,
             Node.js, Express.js, MongoDB, authentication (JWT), Redux Toolkit,
@@ -43,7 +43,7 @@ export default function AboutSection() {
             about clean code, performance, and seamless user experiences.
           </p>
 
-          <div className="space-y-6 max-lg:text-base text-gray-500 leading-loose">
+          <div className="space-y-6 max-lg:text-base text-slate-600 leading-loose">
             <p>
               I leverage modern web technologies to build digital solutions that
               are scalable, maintainable, and designed to engage your target
