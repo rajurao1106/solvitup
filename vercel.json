@@ -3,7 +3,8 @@
   "services": {
     "app": {
       "root": ".",
-      "framework": "nextjs"
+      "framework": "nextjs",
+      "$schema": "https://openapi.vercel.sh/vercel.json"
     },
     "server": {
       "root": "server",

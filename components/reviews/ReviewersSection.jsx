@@ -62,10 +62,9 @@ function buildLayout(count, height) {
   return placed;
 }
 
-
 // Marquee (used when there are more reviews than cloud slots)
 const MARQUEE_CAP = 150; // most reviews we load for the marquee
-const MARQUEE_SIZES = [72, 52, 60, 80, 66, 56, 56, 86, 70, 74, 62, 58]; // px, scaled with --u (some very tiny on purpose)
+const MARQUEE_SIZES = [72, 104, 60, 95, 66, 90, 56, 130, 70, 95, 62, 96]; // px, scaled with --u
 const AVG_SIZE = MARQUEE_SIZES.reduce((a, b) => a + b, 0) / MARQUEE_SIZES.length;
 const ITEM_GAP = 28; // px between faces
 const ROWS = 3; // number of marquee rows
@@ -443,7 +442,7 @@ export default function ReviewersSection() {
         </p>
 
         {isMarquee ? (
-          /* ---------- many reviews: faces glide right -> left, forever ---------- */
+          /* ---------- many reviews: faces glide in three rows, forever ---------- */
           <div ref={stageRef} className="relative mx-auto mt-12 w-full max-w-6xl [--u:0.8] sm:[--u:1]">
             <div
               className={`rv-viewport overflow-hidden py-5 transition-opacity duration-700 ${inView ? "opacity-100" : "opacity-0"}`}
@@ -513,26 +512,26 @@ export default function ReviewersSection() {
 
             {/* faces live in their own layer so the edges can fade out (the card stays outside it) */}
             <div className="rv-edge absolute inset-0">
-            {shown.map((rv, i) => {
-              const slot = layout[i];
-              const pos = {
-                left: `${slot.x}%`,
-                top: `${slot.y}%`,
-                width: `calc(${slot.size}px * var(--u))`,
-                height: `calc(${slot.size}px * var(--u))`,
-                transform: "translate(-50%, -50%)",
-                animationDelay: `${i * 70}ms`, // faces pop in one by one
-              };
-              const floatStyle = { animationDuration: `${5 + (i % 5)}s`, animationDelay: `${-i * 0.7}s` };
+              {shown.map((rv, i) => {
+                const slot = layout[i];
+                const pos = {
+                  left: `${slot.x}%`,
+                  top: `${slot.y}%`,
+                  width: `calc(${slot.size}px * var(--u))`,
+                  height: `calc(${slot.size}px * var(--u))`,
+                  transform: "translate(-50%, -50%)",
+                  animationDelay: `${i * 70}ms`, // faces pop in one by one
+                };
+                const floatStyle = { animationDuration: `${5 + (i % 5)}s`, animationDelay: `${-i * 0.7}s` };
 
-              return (
-                <div key={rv.id} className={`absolute ${inView ? "rv-in" : "opacity-0"} ${rv.id === activeKey ? "z-30" : "z-10"}`} style={pos}>
-                  <div className="rv-float h-full w-full" style={floatStyle}>
-                    {avatarButton(rv, rv.id, slot.size, blurOf(slot.size), () => showCloud(rv, slot))}
+                return (
+                  <div key={rv.id} className={`absolute ${inView ? "rv-in" : "opacity-0"} ${rv.id === activeKey ? "z-30" : "z-10"}`} style={pos}>
+                    <div className="rv-float h-full w-full" style={floatStyle}>
+                      {avatarButton(rv, rv.id, slot.size, blurOf(slot.size), () => showCloud(rv, slot))}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
             </div>
 
             {/* the open review card, placed next to the active face */}
