@@ -2,7 +2,7 @@
 
 // components/reviews/ReviewersSection.jsx
 // Up to 18 reviews: a "cloud" of reviewer photos. Hover (desktop) or tap (mobile) a face to read the review.
-// More than 18 reviews: the same faces glide right -> left in an endless loop (three rows).
+// More than 18 reviews: the same faces glide in an endless loop (three rows: top and bottom right -> left, middle left -> right).
 // The motion pauses while a card is open, and resumes when the pointer leaves.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ExternalLink, Plus, Star } from "lucide-react";
@@ -65,15 +65,16 @@ function buildLayout(count, height) {
 
 // Marquee (used when there are more reviews than cloud slots)
 const MARQUEE_CAP = 150; // most reviews we load for the marquee
-const MARQUEE_SIZES =[72, 104, 60, 118, 66, 90, 56, 130, 70, 110, 62, 96]; // px, scaled with --u (some very tiny on purpose)
+const MARQUEE_SIZES = [72, 52, 60, 80, 66, 56, 56, 86, 70, 74, 62, 58]; // px, scaled with --u (some very tiny on purpose)
 const AVG_SIZE = MARQUEE_SIZES.reduce((a, b) => a + b, 0) / MARQUEE_SIZES.length;
 const ITEM_GAP = 28; // px between faces
 const ROWS = 3; // number of marquee rows
 const ROW_SPEEDS = [42, 34, 38]; // px per second, one per row
-const MIN_SET_WIDTH = 2800; // one copy of a row must be at least this wide so there is never a gap
+const MIN_SET_WIDTH = 1800; // one copy of a row must be at least this wide so there is never a gap
 
 // depth of field: the further away (smaller) a face is, the blurrier it is. Hover makes it sharp.
-const blurOf = (size) => (size >= 120 ? 0 : size >= 90 ? 1 : size >= 60 ? 1.5 : size >= 44 ? 2.5 : size >= 30 ? 3 : 2);
+const blurOf = (size) => (size >= 90 ? 0 : size >= 60 ? 1.5 : size >= 44 ? 2.5 : size >= 30 ? 3 : 2);
+
 const PREVIEW_CHARS = 120;
 
 // background sparkles (x / y in %, size in px, animation delay in s)
@@ -452,7 +453,12 @@ export default function ReviewersSection() {
                 <div key={rowIdx} className="py-3">
                   <div
                     className="rv-track flex w-max items-center"
-                    style={{ "--rv-dur": `${duration}s`, animationDelay: `${-rowIdx * 7}s` }}
+                    style={{
+                      "--rv-dur": `${duration}s`,
+                      animationDelay: `${-rowIdx * 7}s`,
+                      // the middle row runs the other way (left -> right)
+                      animationDirection: rowIdx === 1 ? "reverse" : "normal",
+                    }}
                   >
                     {/* two identical copies: the track slides by exactly one copy, then loops seamlessly */}
                     {[0, 1].map((copy) =>
