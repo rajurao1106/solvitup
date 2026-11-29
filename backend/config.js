@@ -1,4 +1,12 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+
+// Load the same env files Next.js does (the first file that sets a variable wins):
+// .env.local > .env.<NODE_ENV> (e.g. .env.development) > .env
+// On Vercel there are no files, the variables come from the dashboard and this does nothing.
+const mode = process.env.NODE_ENV || "development";
+for (const file of [".env.local", `.env.${mode}`, ".env"]) {
+  dotenv.config({ path: file, quiet: true });
+}
 
 const toBool = (value, fallback) =>
   value === undefined ? fallback : ["1", "true", "yes"].includes(String(value).toLowerCase());

@@ -34,4 +34,4 @@ const reviewSchema = new mongoose.Schema(
 
 reviewSchema.index({ status: 1, createdAt: -1 });
 
-export const Review = mongoose.model("Review", reviewSchema);
+export const Review = mongoose.models.Review || mongoose.model("Review", reviewSchema);

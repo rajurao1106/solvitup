@@ -16,6 +16,7 @@ export async function buildApp() {
   await app.register(rateLimit, { max: 120, timeWindow: "1 minute" });
 
   app.get("/health", async () => ({ ok: true }));
+  app.get("/api/health", async () => ({ ok: true }));
   await app.register(authRoutes);
   await app.register(reviewRoutes);
 
