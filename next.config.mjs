@@ -8,7 +8,13 @@ const nextConfig = {
       },
     ],
   },
-  // Backend packages must be loaded by Node as-is, not bundled by Next.js
+
+  async redirects() {
+    return [
+      { source: "/pricing", destination: "/solutions", permanent: true },
+    ];
+  },
+
   serverExternalPackages: [
     "fastify",
     "@fastify/cors",
