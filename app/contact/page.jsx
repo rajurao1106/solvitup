@@ -1,11 +1,11 @@
 import React from "react";
-import Contact from "./Contact";
-import Navbar from "@/layout/Navbar";
+import Contact from "@/components/contact/Contact";
+import Navbar from "@/components/layout/Navbar";
 
 export default function page() {
   return (
     <div>
-      {/* <Navbar/> */}
+      <Navbar />
       <Contact />
     </div>
   );

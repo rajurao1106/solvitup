@@ -1,13 +1,11 @@
-import Navbar from "@/layout/Navbar";
-import Footer from "@/layout/Footer";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import Hero from "@/components/homepage/Hero";
 import ReviewersSection from "@/components/reviews/ReviewersSection";
-import About from "./home/About";
-import Process from "./home/Process";
-import CTA from "./home/CTA";
-import Services from "./home/Services";
-import Responsive from "./home/Responsive";
-import Home from "./home/Home";
+import About from "@/components/homepage/About";
+import Process from "@/components/homepage/Process";
+import CTA from "@/components/homepage/CTA";
+import Services from "@/components/homepage/Services";
 
 export default function Page() {
   return (
@@ -17,7 +15,6 @@ export default function Page() {
         <Hero />
       </div>
       <About />
-      <Responsive className="hidden md:block"/>
       <Services />
       <Process />
       <CTA />

@@ -3,33 +3,38 @@ import React from "react";
 import { Bebas_Neue } from "next/font/google";
 
 const bebas = Bebas_Neue({
-  weight: "400", // Bebas Neue Bold alag weight me nahi aata, sab 400 hi hota
+  weight: "400",
   subsets: ["latin"],
 });
 
 export default function ContactPage() {
   return (
-    <section className="min-h-screen overflow-hidden -z-20 relative bg-black px-6 py-14 text-white">
-      <div className="">
-        <div className="w-full h-80 -z-10 absolute bg-orange-500/30 left-0 -top-40 rounded-b-full blur-3xl" />
+    <section className="relative min-h-screen overflow-hidden bg-gradient-to-br from-white via-[#f4f6ff] to-[#dfe6ff] px-6 py-14 text-slate-950">
+      {/* Background glows (same blue glow as the homepage) */}
+      <div className="pointer-events-none absolute -right-24 top-0 h-[600px] w-[600px] rounded-full bg-blue-300/30 blur-3xl" />
+      <div className="pointer-events-none absolute -left-32 bottom-0 h-[420px] w-[420px] rounded-full bg-blue-400/20 blur-3xl" />
+
+      {/* Big watermark heading */}
+      <div className="relative">
         <p
-          className={`text-[200px] text-center font-bold 
-  bg-gradient-to-b from-orange-400 via-orange-400/10 to-black 
-  bg-clip-text text-transparent ${bebas.className}`}
+          className={`select-none text-center text-[22vw] leading-none md:text-[200px]
+          bg-gradient-to-b from-blue-600/70 via-blue-500/20 to-transparent
+          bg-clip-text text-transparent ${bebas.className}`}
         >
           CONTACT
         </p>
       </div>
-      <div className="mx-auto max-w-6xl ">
-        <div className="grid gap-14 md:grid-cols-2 items-center">
+
+      <div className="relative mx-auto max-w-6xl">
+        <div className="grid items-center gap-14 md:grid-cols-2">
           {/* LEFT SIDE — INFORMATION */}
           <div className="space-y-6">
-            <h1 className="text-4xl md:text-5xl font-semibold leading-tight">
+            <h1 className="text-4xl font-medium leading-tight tracking-tight md:text-5xl">
               Let’s Build Your <br />
-              <span className="text-purple-400">Digital Presence</span>
+              <span className="text-blue-600">Digital Presence</span>
             </h1>
 
-            <p className="text-white/60 max-w-md">
+            <p className="max-w-md text-slate-600">
               We help startups and businesses design and develop fast, scalable,
               and conversion-focused websites.
             </p>
@@ -48,14 +53,14 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Info */}
-            <div className="pt-6 space-y-2 text-sm text-white/60">
+            <div className="space-y-2 pt-6 text-sm text-slate-600">
               <p>📧 hello@youragency.com</p>
               <p>📞 +1 (969) 819-8061</p>
             </div>
           </div>
 
           {/* RIGHT SIDE — FORM */}
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-black to-purple-500/10 p-8 shadow-xl">
+          <div className="rounded-2xl border border-white/70 bg-gradient-to-br from-white/90 via-[#f4f6ff]/90 to-[#dfe6ff]/90 p-8 shadow-xl shadow-blue-600/10 backdrop-blur-[10px]">
             <form className="space-y-6">
               <Input label="Your Name" placeholder="John Doe" required />
 
@@ -67,13 +72,10 @@ export default function ContactPage() {
               />
 
               <div>
-                <label className="mb-2 block text-sm text-white/60">
+                <label className="mb-2 block text-sm text-slate-600">
                   Project Type
                 </label>
-                <select
-                  required
-                  className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-sm outline-none transition focus:border-purple-500"
-                >
+                <select required className={fieldClass}>
                   <option value="">Select</option>
                   <option>Website Development</option>
                   <option>E-commerce Website</option>
@@ -83,20 +85,20 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm text-white/60">
+                <label className="mb-2 block text-sm text-slate-600">
                   Project Brief
                 </label>
                 <textarea
                   rows={4}
                   placeholder="Briefly describe your project..."
                   required
-                  className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-sm outline-none transition focus:border-purple-500"
+                  className={fieldClass}
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full rounded-lg bg-gradient-to-r from-purple-600 to-purple-500 py-3 text-sm font-medium transition hover:opacity-90"
+                className="w-full rounded-full bg-blue-600 py-3 text-sm font-medium text-white shadow-lg shadow-blue-600/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-700"
               >
                 Get Free Consultation
               </button>
@@ -110,10 +112,13 @@ export default function ContactPage() {
 
 /* Reusable Components */
 
+const fieldClass =
+  "w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20";
+
 function Input({ label, placeholder, type = "text", required }) {
   return (
     <div>
-      <label className="mb-2 block text-sm text-white/60">
+      <label className="mb-2 block text-sm text-slate-600">
         {label}
         {required && " *"}
       </label>
@@ -121,7 +126,7 @@ function Input({ label, placeholder, type = "text", required }) {
         type={type}
         required={required}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-white/10 bg-black/40 px-4 py-3 text-sm outline-none transition focus:border-purple-500"
+        className={fieldClass}
       />
     </div>
   );
@@ -129,9 +134,9 @@ function Input({ label, placeholder, type = "text", required }) {
 
 function InfoPoint({ title, children }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-white/5 p-4">
-      <p className="font-medium">{title}</p>
-      <p className="mt-1 text-sm text-white/60">{children}</p>
+    <div className="rounded-lg border border-slate-200 bg-white/70 p-4 backdrop-blur">
+      <p className="font-medium text-slate-900">{title}</p>
+      <p className="mt-1 text-sm text-slate-600">{children}</p>
     </div>
   );
 }

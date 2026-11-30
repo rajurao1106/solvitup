@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -12,9 +12,9 @@ export default function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
+    { name: "Solutions", href: "/solutions" },
     { name: "Services", href: "/services" },
     { name: "Projects", href: "/projects" },
-    { name: "Pricing", href: "/pricing" },
   ];
 
   return (
@@ -22,9 +22,12 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl px-6">
         {/* Outer bar: transparent (original style) */}
         <div className="flex items-center justify-between max-lg:py-4 max-lg:bg-white/80 max-lg:backdrop-blur-md max-lg:border max-lg:border-slate-200 rounded-2xl px-6 text-slate-900">
-
           {/* Logo */}
-          <Link href="/" aria-label="SolvItUp home" className="inline-flex items-center shrink-0">
+          <Link
+            href="/"
+            aria-label="SolvItUp home"
+            className="inline-flex items-center shrink-0"
+          >
             <Image
               src={logo}
               alt="SolvItUp"

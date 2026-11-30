@@ -26,9 +26,12 @@ const steps = [
 
 export default function Process() {
   return (
-    <section className="bg-gradient-to-br from-white via-[#f4f6ff] to-[#dfe6ff] text-slate-950 py-20 px-8 md:px-16 min-h-screen flex items-center">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
-        
+    <section className="relative bg-gradient-to-br from-white via-[#f4f6ff] to-[#dfe6ff] text-slate-950 py-20 px-8 md:px-16 min-h-screen flex items-center">
+      {/* Bottom fade to white, blends smoothly into the CTA section */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white to-transparent" />
+
+      <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+
         {/* Left Side: Static Content */}
         <div className="flex flex-col justify-between">
           <div>
@@ -36,13 +39,13 @@ export default function Process() {
               We build every <br /> digital step with precision.
             </h2>
             <p className="text-slate-600 text-lg mb-4 max-w-md leading-relaxed">
-              Our process is engineered to deliver seamless, end-to-end web 
-              solutions—from initial logic and interface design to final 
+              Our process is engineered to deliver seamless, end-to-end web
+              solutions—from initial logic and interface design to final
               cloud deployment and scaling.
             </p>
           </div>
-          
-         <Button1 button1="Discover more"/>
+
+          <Button1 button1="Discover more" />
         </div>
 
         {/* Right Side: Timeline Steps */}

@@ -1,8 +1,8 @@
 import React from "react";
-import AboutSection from "../home/About";
-import CTA from "../home/CTA";
-import Navbar from "@/layout/Navbar";
-import Services from "../home/Services";
+import AboutSection from "@/components/homepage/About";
+import CTA from "@/components/homepage/CTA";
+import Navbar from "@/components/layout/Navbar";
+import Services from "@/components/homepage/Services";
 
 export default function page() {
   return (

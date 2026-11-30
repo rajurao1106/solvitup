@@ -1,7 +1,7 @@
 import React from 'react'
-import Services from '../home/Services'
-import CTA from '../home/CTA'
-import Navbar from '@/layout/Navbar'
+import Services from '@/components/homepage/Services'
+import CTA from '@/components/homepage/CTA'
+import Navbar from '@/components/layout/Navbar'
 
 export default function page() {
   return (

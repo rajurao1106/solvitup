@@ -411,6 +411,12 @@ export default function ReviewersSection() {
 
       <div className="pointer-events-none absolute -right-24 top-0 h-[600px] w-[600px] rounded-full bg-blue-300/30 blur-3xl" />
 
+      {/* top white fade: blends with the CTA section above */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 sm:h-44 bg-gradient-to-b from-white to-transparent" />
+
+      {/* bottom white fade: blends with the section below */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-44 bg-gradient-to-t from-white to-transparent" />
+
       {/* twinkling sparkles */}
       {SPARKLES.map((sp, i) => (
         <span
